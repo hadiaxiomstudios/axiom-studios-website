@@ -1,3 +1,5 @@
+![Mobile Se Paisa](banners/banner-mobile-paisa.jpg)
+
 # Mobile Se Ghar Baithe Paisa Bachana Aur Kamana: AI Ke 10 Rozmarra Istemal Jo Har Pakistani Ko Pata Honay Chahiye
 
 Aaj kal har kisi ke mobile mein AI hai — Gemini, ChatGPT aur dosri apps. Lekin zyada tar log isay sirf sawal poochne ke liye istemal karte hain. Asal faida tab hai jab AI aap ke roz ke kharchay kam kare aur kamai ke naye rastay kholay.
