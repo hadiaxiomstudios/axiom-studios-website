@@ -40,3 +40,8 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 ---
 
 *This repository describes the Axiom Studios website and services. Private code, client work, and license keys are not published here.*
+
+## Blog
+
+- [How AI Commercials Help Small Brands Look Big](blog/how-ai-commercials-help-small-brands.md)
+- [One Team for Software, Website and Video](blog/one-team-software-website-video.md)
