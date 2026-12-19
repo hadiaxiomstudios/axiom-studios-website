@@ -1,3 +1,5 @@
+![One Team](banners/banner-one-team.jpg)
+
 # Why Smart Businesses Hire One Team for Software, Website and Video
 
 Most businesses juggle three different vendors: one for the website, one for software or an app, and one for video ads. Each blames the other when something does not match — the website looks different from the ad, the app does not fit the brand, and the launch gets delayed.
