@@ -45,3 +45,4 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 
 - [How AI Commercials Help Small Brands Look Big](blog/how-ai-commercials-help-small-brands.md)
 - [One Team for Software, Website and Video](blog/one-team-software-website-video.md)
+- [Mobile Se Paisa Bachana Aur Kamana: AI](blog/mobile-se-paisa-bachana-aur-kamana-ai.md)
