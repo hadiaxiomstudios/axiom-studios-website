@@ -1,2 +1,42 @@
-# axiom-studios-website
-Axiom Studios — AI commercials, software, websites and apps | https://hidayatwork.com
+# Axiom Studios Website
+
+Official website: **[https://hidayatwork.com](https://hidayatwork.com)**
+
+Axiom Studios, founded by **Hidayat Ullah** — AI Developer & AI Commercial Creator — builds software, websites, apps, and AI video commercials, backed by 22+ years of creative and production experience.
+
+- 📍 Karachi, Pakistan
+- 🌐 Website & portfolio: [hidayatwork.com](https://hidayatwork.com)
+- 💻 GitHub: [github.com/hadiaxiomstudios](https://github.com/hadiaxiomstudios)
+
+## Featured Portfolio
+
+1. **Khalispur** — featured project, see the portfolio at [hidayatwork.com](https://hidayatwork.com)
+2. AI commercials and AI video ads
+3. Software, websites, and apps
+4. Animation, branding, packaging, and music
+5. Toyota — additional portfolio work, via [hidayatwork.com](https://hidayatwork.com)
+
+## Services
+
+- **Software** — custom software solutions
+- **Websites** — business and portfolio websites
+- **Apps** — app development
+- **AI commercials** — AI video ads and commercial creative
+- **Animation** — motion graphics and animated content
+- **Branding** — brand identity and design
+- **Packaging** — packaging design
+- **Music** — music and audio for media
+
+## Company History
+
+- **1998** — Axiom Production, working with NTM / PTV
+- **2016** — Axiom Graphic, expanding internationally through Fiverr and Upwork
+- **Now** — Axiom Studios, combining software, web, apps, and AI-powered commercial production
+
+## Contact
+
+Please contact Axiom Studios through the website only: **[https://hidayatwork.com](https://hidayatwork.com)**
+
+---
+
+*This repository describes the Axiom Studios website and services. Private code, client work, and license keys are not published here.*
