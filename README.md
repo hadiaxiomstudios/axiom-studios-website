@@ -48,3 +48,6 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 - [How AI Commercials Help Small Brands Look Big](blog/how-ai-commercials-help-small-brands.md)
 - [One Team for Software, Website and Video](blog/one-team-software-website-video.md)
 - [Mobile Se Paisa Bachana Aur Kamana: AI](blog/mobile-se-paisa-bachana-aur-kamana-ai.md)
+
+- [Sardiyon Mein Bill Ka Jhatka: Bijli Aur Gas Bachane Ke 9 Tareeqay Jo Aaj Raat Se Kaam Karenge](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/sardiyon-mein-bijli-gas-bill-kam-karne-ke-tareeqay.html)
+
