@@ -22,3 +22,5 @@ article{max-width:840px;margin:auto;padding:44px 22px 70px}article h1{font-famil
 article h2{font-size:31px;margin-top:38px}article img.banner{border-radius:22px;box-shadow:0 16px 40px rgba(10,16,40,.22)}
 footer{background:#070b1d;color:#cbd3f5;padding:44px 22px;text-align:center}footer a{color:#f2c14e}
 @media(max-width:640px){nav a{margin-left:12px}.logo{font-size:25px}}
+
+.card video{width:100%;display:block;aspect-ratio:16/9;background:#0a1028}
