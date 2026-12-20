@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movies | Axiom Studios</title><meta name="description" content="Watch full English, Hindi and Hindi dubbed movies free — played here from official studio YouTube channels.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#07111f;color:#f5f1e6}
+header{background:#0a1a30;border-bottom:2px solid #c9a227;position:sticky;top:0;z-index:5}
+.nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
+.logo{color:#fff;font-weight:900;letter-spacing:2px;text-decoration:none;font-size:22px}.logo span{color:#c9a227}
+nav a{color:#f5f1e6;text-decoration:none;margin-left:18px;font-weight:600}nav a:hover{color:#c9a227}
+.hero{text-align:center;padding:56px 20px 30px;background:radial-gradient(circle at 50% 0,#17365e,#07111f 70%)}
+.hero h1{font-size:clamp(34px,6vw,62px);margin:0 0 10px}.hero h1 em{color:#c9a227;font-style:normal}
+.hero p{color:#cfd8e6;max-width:720px;margin:auto}
+.controls{max-width:1200px;margin:24px auto 8px;padding:0 20px;text-align:center}
+#search{width:min(560px,92%);padding:14px 18px;border-radius:30px;border:2px solid #c9a227;background:#0a1a30;color:#fff;font-size:17px}
+.filters{margin:18px 0}.filters button{background:#12283f;color:#fff;border:1px solid #c9a227;border-radius:24px;padding:10px 20px;margin:4px;cursor:pointer;font-weight:700}
+.filters button.active,.filters button:hover{background:#c9a227;color:#07111f}
+.grid{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#0d2038;border:1px solid #23405f;border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#c9a227}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.info{padding:16px}.badge{background:#c9a227;color:#07111f;font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px}
+.info h3{margin:10px 0 6px;font-size:20px}.info p{color:#b9c6d8;font-size:14px;line-height:1.5}
+.watch{width:100%;background:#c9a227;color:#07111f;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
+.watch:hover{background:#e6c34a}#noresult{text-align:center;color:#cfd8e6;display:none;padding:30px}
+#player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:20;padding:20px;overflow:auto}
+.playerbox{max-width:980px;margin:30px auto}.playerbox h2{margin:0 0 4px}.playerbox p{color:#cfd8e6}
+.frame{aspect-ratio:16/9;background:#000;border:2px solid #c9a227;border-radius:14px;overflow:hidden}
+.frame iframe{width:100%;height:100%;border:0}
+.close{float:right;background:#c9a227;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer}
+footer{text-align:center;padding:34px 20px;color:#9fb0c5;border-top:1px solid #23405f;margin-top:30px;font-size:14px;line-height:1.7}
+footer a{color:#c9a227}
+</style></head><body>
+<header><div class="nav"><a class="logo" href="index.html">AXIOM <span>STUDIOS</span></a>
+<nav><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="portfolio.html">Portfolio</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="hero"><h1>Axiom <em>Movies</em></h1>
+<p>English, Hindi aur Hindi Dubbed full movies — poster yahin, button yahin, aur movie bhi yahin play hogi. Har movie official studio channel se chalti hai, bilkul legal aur free.</p></div>
+<div class="controls">
+<input id="search" type="search" placeholder="🔍 Movie ka naam likhein… / Search a movie…" oninput="applyFilter()">
+<div class="filters">
+<button class="active" data-f="All" onclick="setCat(this)">All Movies</button>
+<button data-f="English" onclick="setCat(this)">English</button>
+<button data-f="Hindi" onclick="setCat(this)">Hindi</button>
+<button data-f="Hindi Dubbed" onclick="setCat(this)">Hindi Dubbed</button>
+</div></div>
+<main class="grid" id="grid">
+<article class="card" data-cat="English" data-title="love's second chance">
+<img loading="lazy" src="https://i.ytimg.com/vi/jxA9d4WmseE/hqdefault.jpg" alt="Love's Second Chance poster">
+<div class="info"><span class="badge">English</span><h3>Love's Second Chance</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('jxA9d4WmseE','Love\'s Second Chance','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="love, game, match">
+<img loading="lazy" src="https://i.ytimg.com/vi/RyuLqnUFaC4/hqdefault.jpg" alt="Love, Game, Match poster">
+<div class="info"><span class="badge">English</span><h3>Love, Game, Match</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('RyuLqnUFaC4','Love, Game, Match','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="transylvania 6-5000">
+<img loading="lazy" src="https://i.ytimg.com/vi/KdKTvs58YRA/hqdefault.jpg" alt="Transylvania 6-5000 poster">
+<div class="info"><span class="badge">English</span><h3>Transylvania 6-5000</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('KdKTvs58YRA','Transylvania 6-5000','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="vengeance: a love story">
+<img loading="lazy" src="https://i.ytimg.com/vi/Qqu2NASymfM/hqdefault.jpg" alt="Vengeance: A Love Story poster">
+<div class="info"><span class="badge">English</span><h3>Vengeance: A Love Story</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('Qqu2NASymfM','Vengeance: A Love Story','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="the long walk home">
+<img loading="lazy" src="https://i.ytimg.com/vi/OsuY1bDCMe8/hqdefault.jpg" alt="The Long Walk Home poster">
+<div class="info"><span class="badge">English</span><h3>The Long Walk Home</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('OsuY1bDCMe8','The Long Walk Home','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="the family holiday">
+<img loading="lazy" src="https://i.ytimg.com/vi/tdPYVVpFIHs/hqdefault.jpg" alt="The Family Holiday poster">
+<div class="info"><span class="badge">English</span><h3>The Family Holiday</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('tdPYVVpFIHs','The Family Holiday','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="santa baby">
+<img loading="lazy" src="https://i.ytimg.com/vi/tnkwNFbIu1s/hqdefault.jpg" alt="Santa Baby poster">
+<div class="info"><span class="badge">English</span><h3>Santa Baby</h3><p>English<br>Source: FilmRise Movies (official YouTube)</p>
+<button class="watch" onclick="playMovie('tnkwNFbIu1s','Santa Baby','FilmRise Movies')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="English" data-title="courier (english subtitles)">
+<img loading="lazy" src="https://i.ytimg.com/vi/HZslzk4GEPI/hqdefault.jpg" alt="Courier (English subtitles) poster">
+<div class="info"><span class="badge">English</span><h3>Courier (English subtitles)</h3><p>1986 • English<br>Source: Mosfilm (official YouTube)</p>
+<button class="watch" onclick="playMovie('HZslzk4GEPI','Courier (English subtitles)','Mosfilm')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="govinda naam mera">
+<img loading="lazy" src="https://i.ytimg.com/vi/D4C95x6yQbY/hqdefault.jpg" alt="Govinda Naam Mera poster">
+<div class="info"><span class="badge">Hindi</span><h3>Govinda Naam Mera</h3><p>2022 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('D4C95x6yQbY','Govinda Naam Mera','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="bas itna sa khwaab hai">
+<img loading="lazy" src="https://i.ytimg.com/vi/L-q_yNbeGNo/hqdefault.jpg" alt="Bas Itna Sa Khwaab Hai poster">
+<div class="info"><span class="badge">Hindi</span><h3>Bas Itna Sa Khwaab Hai</h3><p>2001 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('L-q_yNbeGNo','Bas Itna Sa Khwaab Hai','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="filhaal">
+<img loading="lazy" src="https://i.ytimg.com/vi/oMINHIqp46Q/hqdefault.jpg" alt="Filhaal poster">
+<div class="info"><span class="badge">Hindi</span><h3>Filhaal</h3><p>2002 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('oMINHIqp46Q','Filhaal','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="taxi no. 9211">
+<img loading="lazy" src="https://i.ytimg.com/vi/GDH4O4IXbHc/hqdefault.jpg" alt="Taxi No. 9211 poster">
+<div class="info"><span class="badge">Hindi</span><h3>Taxi No. 9211</h3><p>2006 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('GDH4O4IXbHc','Taxi No. 9211','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="salaam-e-ishq">
+<img loading="lazy" src="https://i.ytimg.com/vi/lm_cySMiC_A/hqdefault.jpg" alt="Salaam-E-Ishq poster">
+<div class="info"><span class="badge">Hindi</span><h3>Salaam-E-Ishq</h3><p>2007 • Hindi<br>Source: Rajshri (official YouTube)</p>
+<button class="watch" onclick="playMovie('lm_cySMiC_A','Salaam-E-Ishq','Rajshri')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="bol radha bol">
+<img loading="lazy" src="https://i.ytimg.com/vi/r3UJ7Ec-h9s/hqdefault.jpg" alt="Bol Radha Bol poster">
+<div class="info"><span class="badge">Hindi</span><h3>Bol Radha Bol</h3><p>Hindi<br>Source: Rajshri (official YouTube)</p>
+<button class="watch" onclick="playMovie('r3UJ7Ec-h9s','Bol Radha Bol','Rajshri')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="gang">
+<img loading="lazy" src="https://i.ytimg.com/vi/NbFQ4eObbhA/hqdefault.jpg" alt="Gang poster">
+<div class="info"><span class="badge">Hindi</span><h3>Gang</h3><p>2000 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('NbFQ4eObbhA','Gang','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi" data-title="daulat">
+<img loading="lazy" src="https://i.ytimg.com/vi/E_BIvULztwI/hqdefault.jpg" alt="Daulat poster">
+<div class="info"><span class="badge">Hindi</span><h3>Daulat</h3><p>1982 • Hindi<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('E_BIvULztwI','Daulat','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="gopala gopala">
+<img loading="lazy" src="https://i.ytimg.com/vi/ewJCOSSQQu0/hqdefault.jpg" alt="Gopala Gopala poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Gopala Gopala</h3><p>Hindi Dubbed<br>Source: Goldmines (official YouTube)</p>
+<button class="watch" onclick="playMovie('ewJCOSSQQu0','Gopala Gopala','Goldmines')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="heart attack">
+<img loading="lazy" src="https://i.ytimg.com/vi/9HJED2MFfLE/hqdefault.jpg" alt="Heart Attack poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Heart Attack</h3><p>Hindi Dubbed<br>Source: Goldmines (official YouTube)</p>
+<button class="watch" onclick="playMovie('9HJED2MFfLE','Heart Attack','Goldmines')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="dadagiri">
+<img loading="lazy" src="https://i.ytimg.com/vi/uv2YxijGaPM/hqdefault.jpg" alt="Dadagiri poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Dadagiri</h3><p>Hindi Dubbed<br>Source: Goldmines Cineplex (official YouTube)</p>
+<button class="watch" onclick="playMovie('uv2YxijGaPM','Dadagiri','Goldmines Cineplex')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="dada">
+<img loading="lazy" src="https://i.ytimg.com/vi/dZc7V9linm0/hqdefault.jpg" alt="Dada poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Dada</h3><p>2023 • Hindi Dubbed<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('dZc7V9linm0','Dada','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="aasteen ka sanp (prasthanam)">
+<img loading="lazy" src="https://i.ytimg.com/vi/RTLF8VcSk64/hqdefault.jpg" alt="Aasteen Ka Sanp (Prasthanam) poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Aasteen Ka Sanp (Prasthanam)</h3><p>Hindi Dubbed<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('RTLF8VcSk64','Aasteen Ka Sanp (Prasthanam)','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="kochadaiiyaan">
+<img loading="lazy" src="https://i.ytimg.com/vi/Z-2JYWXH2uE/hqdefault.jpg" alt="Kochadaiiyaan poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Kochadaiiyaan</h3><p>2014 • Hindi Dubbed<br>Source: Shemaroo (official YouTube)</p>
+<button class="watch" onclick="playMovie('Z-2JYWXH2uE','Kochadaiiyaan','Shemaroo')">▶ Watch Full Movie</button></div></article>
+<article class="card" data-cat="Hindi Dubbed" data-title="paani">
+<img loading="lazy" src="https://i.ytimg.com/vi/ABtCP7FClXY/hqdefault.jpg" alt="Paani poster">
+<div class="info"><span class="badge">Hindi Dubbed</span><h3>Paani</h3><p>Hindi Dubbed<br>Source: Rajshri (official YouTube)</p>
+<button class="watch" onclick="playMovie('ABtCP7FClXY','Paani','Rajshri')">▶ Watch Full Movie</button></div></article>
+</main>
+<p id="noresult">Koi movie nahi mili. Naam dobara check karein.</p>
+<div id="player"><div class="playerbox">
+<button class="close" onclick="closePlayer()">✕ Close</button>
+<h2 id="ptitle"></h2><p id="psource"></p>
+<div class="frame"><iframe id="pframe" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<p>Movie official channel ke player se yahin play ho rahi hai. All rights belong to the respective owners.</p>
+</div></div>
+<footer><p><strong>AXIOM STUDIOS</strong> — Ideas Without Limits</p>
+<p>Movies on this page play from official channels (FilmRise Movies, Shemaroo, Rajshri, Goldmines, Mosfilm). Axiom Studios does not host or own these films; all rights belong to their respective owners.</p>
+<p><a href="https://hidayatwork.com">hidayatwork.com</a> · <a href="index.html">Home</a> · <a href="blog/index.html">Blog</a> · <a href="privacy.html">Privacy Policy</a></p>
+<p>© 2026 Axiom Studios, Karachi, Pakistan</p></footer>
+<script>
+let cat='All';
+function setCat(b){cat=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));applyFilter();}
+function applyFilter(){const q=document.getElementById('search').value.toLowerCase().trim();let n=0;
+document.querySelectorAll('.card').forEach(c=>{const ok=(cat==='All'||c.dataset.cat===cat)&&c.dataset.title.includes(q);c.style.display=ok?'':'none';if(ok)n++;});
+document.getElementById('noresult').style.display=n?'none':'block';}
+function playMovie(id,title,channel){document.getElementById('ptitle').textContent=title;
+document.getElementById('psource').textContent='Source: '+channel+' (official YouTube channel)';
+document.getElementById('pframe').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+document.getElementById('player').style.display='block';document.body.style.overflow='hidden';window.scrollTo(0,0);}
+function closePlayer(){document.getElementById('pframe').src='';document.getElementById('player').style.display='none';document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer();});
+</script></body></html>
