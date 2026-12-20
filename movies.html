@@ -86,6 +86,15 @@ url('https://i.ytimg.com/vi/D4C95x6yQbY/hqdefault.jpg') center 22%/cover no-repe
 .frame iframe{width:100%;height:100%;border:0}
 .close{float:right;background:#e50914;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:900;cursor:pointer;font-size:15px}
 .close:hover{background:#f6121d}
+/* previous / next episode navigation */
+#epnav{display:none;margin:18px 0 4px}
+.epnav-row{display:flex;align-items:stretch;justify-content:space-between;gap:14px}
+.epbtn{flex:1;max-width:340px;background:linear-gradient(135deg,#e50914,#a8040e);color:#fff;border:0;border-radius:12px;padding:17px 20px;font-size:18px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 8px 22px rgba(229,9,20,.32);min-height:58px}
+.epbtn:hover:not(:disabled){background:linear-gradient(135deg,#ff1a26,#c20712);transform:scale(1.02)}
+.epbtn:disabled{background:#1a2338;color:#7d8aa5;cursor:not-allowed;box-shadow:none;border:1px solid #2a3766}
+#eppos{align-self:center;text-align:center;color:#e6c34a;font-weight:900;font-size:17px;line-height:1.45;padding:0 6px}
+#epmsg{display:none;margin-top:14px;background:linear-gradient(135deg,rgba(230,195,74,.16),rgba(229,9,20,.12));border:1.5px solid #e6c34a;border-radius:12px;padding:16px 20px;color:#ffe9a8;font-size:17px;font-weight:700;text-align:center;line-height:1.55}
+@media(max-width:640px){.epnav-row{gap:10px}.epbtn{font-size:15px;padding:15px 8px;min-height:56px}#eppos{font-size:13px}#epmsg{font-size:15px;padding:14px}}
 .chanhead{max-width:1400px;margin:auto;padding:26px 28px 4px}.chanhead h2{font-size:clamp(24px,3.4vw,38px);margin:0}.chanhead h2 span{color:#e6c34a}.chanhead p{color:#aeb9cc;margin:4px 0 0}
 .dramarow{max-width:1400px;margin:auto;padding:14px 28px 6px}.dramarow h3{font-size:clamp(19px,2.6vw,26px);margin:0 0 10px}.dramarow h3 span{color:#aeb9cc;font-size:14px;font-weight:700}
 .rowstrip{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}.rowstrip .card{flex:0 0 248px;scroll-snap-align:start}
@@ -170,6 +179,7 @@ footer a{color:#e6c34a;text-decoration:none}
 <button class="close" onclick="closePlayer()">✕ Close</button>
 <h2 id="ptitle"></h2><p id="psource"></p>
 <div class="frame"><iframe id="pframe" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<div id="epnav"><div class="epnav-row"><button id="epprev" class="epbtn" onclick="stepEpisode(-1)">&#9664; Previous Episode</button><div id="eppos"></div><button id="epnext" class="epbtn" onclick="stepEpisode(1)">Next Episode &#9654;</button></div><div id="epmsg"></div></div>
 <p>Video apne channel ke player se yahin play ho rahi hai. All rights belong to the respective owners.</p>
 </div></div>
 
@@ -240,11 +250,44 @@ function applyFilter(){query=document.getElementById('search').value.toLowerCase
  filtered=DATA.filter(d=>(cat==='All'||d[2]===cat)&&(!query||(d[1]+' '+d[2]+' '+d[3]+' '+d[4]+' '+(d[5]||'')).toLowerCase().includes(query)));
  shown=60;rowLimit=12;render();}
 function clearSearch(){document.getElementById('search').value='';query='';cat='All';document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x.dataset.f==='All'));applyFilter();}
-function playMovie(id,title,channel){document.getElementById('ptitle').textContent=title;
-document.getElementById('psource').textContent='Source: '+channel+' (YouTube)';
-document.getElementById('pframe').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
-document.getElementById('player').style.display='block';document.body.style.overflow='hidden';window.scrollTo(0,0);}
-function closePlayer(){document.getElementById('pframe').src='';document.getElementById('player').style.display='none';document.body.style.overflow='';}
+let curEps=[],curPos=-1;
+function epLabel(d){return d[6]?' '+d[6]:'';}
+function updateEpNav(){
+ const nav=document.getElementById('epnav');
+ if(curPos<0||!curEps.length){nav.style.display='none';return;}
+ nav.style.display='block';
+ const cur=curEps[curPos],prev=curEps[curPos-1],next=curEps[curPos+1];
+ const pb=document.getElementById('epprev'),nb=document.getElementById('epnext'),msg=document.getElementById('epmsg');
+ pb.disabled=!prev;nb.disabled=!next;
+ pb.innerHTML=prev?('&#9664; Previous Episode'+epLabel(prev)):'&#9664; Previous Episode';
+ nb.innerHTML=next?('Next Episode'+epLabel(next)+' &#9654;'):'Next Episode &#9654;';
+ document.getElementById('eppos').textContent=(cur[5]||'')+(cur[6]?' \u2022 Episode '+cur[6]:'')+' \u2022 '+(curPos+1)+' of '+curEps.length+' episodes';
+ if(!next){msg.textContent='Next episode not uploaded yet \u2014 it will appear here as soon as it is released. Please check back soon!';msg.style.display='block';}
+ else{msg.textContent='';msg.style.display='none';}
+}
+function playEpisodeAt(pos){
+ const d=curEps[pos];if(!d)return;curPos=pos;
+ document.getElementById('ptitle').textContent=d[1];
+ document.getElementById('psource').textContent='Source: '+d[3]+' (YouTube)';
+ document.getElementById('pframe').src='https://www.youtube-nocookie.com/embed/'+d[0]+'?autoplay=1&rel=0';
+ updateEpNav();
+ const pl=document.getElementById('player');pl.style.display='block';pl.scrollTop=0;document.body.style.overflow='hidden';window.scrollTo(0,0);
+}
+function stepEpisode(dir){const pos=curPos+dir;if(pos>=0&&pos<curEps.length)playEpisodeAt(pos);}
+function playMovie(id,title,channel){
+ const d=DATA.find(x=>x[0]===id);
+ if(d&&isDrama(d[2])&&d[5]){
+  curEps=DATA.filter(x=>x[2]===d[2]&&x[3]===d[3]&&(x[5]||'').toLowerCase()===d[5].toLowerCase())
+   .sort((a,b)=>((a[6]??999999)-(b[6]??999999))||a[1].localeCompare(b[1]));
+  const pos=curEps.findIndex(x=>x[0]===id);
+  if(pos>=0){playEpisodeAt(pos);return;}
+ }
+ curEps=[];curPos=-1;updateEpNav();
+ document.getElementById('ptitle').textContent=title;
+ document.getElementById('psource').textContent='Source: '+channel+' (YouTube)';
+ document.getElementById('pframe').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+ document.getElementById('player').style.display='block';document.body.style.overflow='hidden';window.scrollTo(0,0);}
+function closePlayer(){document.getElementById('pframe').src='';document.getElementById('player').style.display='none';document.body.style.overflow='';curEps=[];curPos=-1;}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer();});
 render();
 </script></body></html>
