@@ -1,45 +1,112 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Movies | Axiom Studios</title><meta name="description" content="Watch full English, Hindi and Hindi dubbed movies free — played here from official studio YouTube channels.">
+<title>Axiom Movies | Watch Full Movies Free</title>
+<meta name="description" content="Watch full English, Hindi and Hindi dubbed movies free on Axiom Movies — played here from official studio YouTube channels.">
+<link rel="icon" href="assets/axiom-mark.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#07111f;color:#f5f1e6}
-header{background:#0a1a30;border-bottom:2px solid #c9a227;position:sticky;top:0;z-index:5}
-.nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
-.logo{color:#fff;font-weight:900;letter-spacing:2px;text-decoration:none;font-size:22px}.logo span{color:#c9a227}
-nav a{color:#f5f1e6;text-decoration:none;margin-left:18px;font-weight:600}nav a:hover{color:#c9a227}
-.hero{text-align:center;padding:56px 20px 30px;background:radial-gradient(circle at 50% 0,#17365e,#07111f 70%)}
-.hero h1{font-size:clamp(34px,6vw,62px);margin:0 0 10px}.hero h1 em{color:#c9a227;font-style:normal}
-.hero p{color:#cfd8e6;max-width:720px;margin:auto}
-.controls{max-width:1200px;margin:24px auto 8px;padding:0 20px;text-align:center}
-#search{width:min(560px,92%);padding:14px 18px;border-radius:30px;border:2px solid #c9a227;background:#0a1a30;color:#fff;font-size:17px}
-.filters{margin:18px 0}.filters button{background:#12283f;color:#fff;border:1px solid #c9a227;border-radius:24px;padding:10px 20px;margin:4px;cursor:pointer;font-weight:700}
-.filters button.active,.filters button:hover{background:#c9a227;color:#07111f}
-.grid{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.card{background:#0d2038;border:1px solid #23405f;border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#c9a227}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
-.info{padding:16px}.badge{background:#c9a227;color:#07111f;font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px}
-.info h3{margin:10px 0 6px;font-size:20px}.info p{color:#b9c6d8;font-size:14px;line-height:1.5}
-.watch{width:100%;background:#c9a227;color:#07111f;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:900;cursor:pointer}
-.watch:hover{background:#e6c34a}#noresult{text-align:center;color:#cfd8e6;display:none;padding:30px}
-#player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:20;padding:20px;overflow:auto}
-.playerbox{max-width:980px;margin:30px auto}.playerbox h2{margin:0 0 4px}.playerbox p{color:#cfd8e6}
-.frame{aspect-ratio:16/9;background:#000;border:2px solid #c9a227;border-radius:14px;overflow:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:#05070d;color:#fff;overflow-x:hidden}
+a{color:inherit}
+/* top bar */
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 70%,transparent);backdrop-filter:blur(6px)}
+.nav{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 28px;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+.wordmark{font-weight:900;letter-spacing:3px;font-size:24px;line-height:1;text-shadow:0 2px 12px #000}
+.wordmark span{color:#e50914}.wordmark small{display:block;font-size:10px;letter-spacing:5px;color:#e6c34a;margin-top:4px;font-weight:800}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#f2f2f2;text-decoration:none;font-weight:600;font-size:15px;text-shadow:0 1px 8px #000}
+nav a:hover,nav a.on{color:#e6c34a}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;
+background:linear-gradient(90deg,rgba(5,7,13,.96) 0%,rgba(5,7,13,.72) 42%,rgba(5,7,13,.12) 78%),
+linear-gradient(0deg,#05070d 2%,transparent 42%),
+url('https://i.ytimg.com/vi/D4C95x6yQbY/hqdefault.jpg') center 22%/cover no-repeat #0a1020}
+.hero-inner{max-width:1400px;width:100%;margin:auto;padding:150px 28px 74px}
+.kicker{display:flex;align-items:center;gap:12px;color:#e6c34a;font-weight:900;letter-spacing:4px;font-size:13px;text-transform:uppercase}
+.kicker img{height:44px;width:auto}
+.hero h1{font-size:clamp(46px,8vw,96px);line-height:.95;margin:16px 0 14px;font-weight:900;text-shadow:0 6px 34px rgba(0,0,0,.9);max-width:760px}
+.hero h1 em{color:#e50914;font-style:normal}
+.hero .meta{color:#d8dee9;font-size:17px;font-weight:700;margin-bottom:12px}
+.hero .meta b{color:#46d369}
+.hero p{color:#e8ecf3;max-width:600px;font-size:18px;line-height:1.6;text-shadow:0 2px 14px #000;margin:0 0 26px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-play{background:#e50914;color:#fff;border:0;border-radius:8px;padding:16px 34px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(229,9,20,.45);transition:.2s}
+.btn-play:hover{background:#f6121d;transform:scale(1.04)}
+.btn-more{background:rgba(109,109,110,.65);color:#fff;border:0;border-radius:8px;padding:16px 30px;font-size:18px;font-weight:800;cursor:pointer;text-decoration:none;transition:.2s}
+.btn-more:hover{background:rgba(109,109,110,.9)}
+/* controls */
+.controls{max-width:1400px;margin:-34px auto 0;padding:0 28px;position:relative;z-index:5}
+.searchwrap{background:rgba(10,16,32,.92);border:1px solid #26365a;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:center}
+#search{width:min(640px,94%);padding:15px 22px;border-radius:30px;border:2px solid #e6c34a;background:#05070d;color:#fff;font-size:17px;outline:none}
+#search:focus{border-color:#e50914;box-shadow:0 0 0 4px rgba(229,9,20,.25)}
+.filters{margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.filters button{background:#141b2e;color:#fff;border:1px solid #3a4a6e;border-radius:24px;padding:11px 24px;cursor:pointer;font-weight:800;font-size:15px;transition:.2s}
+.filters button:hover{border-color:#e6c34a;transform:translateY(-2px)}
+.filters button.active{background:linear-gradient(135deg,#e50914,#b00610);border-color:#e50914;box-shadow:0 8px 24px rgba(229,9,20,.4)}
+/* grid */
+.section{max-width:1400px;margin:auto;padding:34px 28px 10px}
+.section h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 4px}
+.section h2 span{color:#e6c34a}
+.section .sub{color:#aeb9cc;margin:0}
+.grid{max-width:1400px;margin:auto;padding:22px 28px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:24px}
+.card{background:linear-gradient(180deg,#101a30,#0a1122);border:1px solid #22345a;border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-7px) scale(1.02);border-color:#e6c34a;box-shadow:0 24px 50px rgba(0,0,0,.65);z-index:2}
+.thumb{overflow:hidden;position:relative}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;transition:transform .45s}
+.card:hover img{transform:scale(1.12)}
+.info{padding:16px}
+.badge{background:linear-gradient(135deg,#e6c34a,#c9a227);color:#111;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:12px}
+.info h3{margin:11px 0 6px;font-size:20px;line-height:1.25}
+.info p{color:#aeb9cc;font-size:14px;line-height:1.55;margin:0 0 14px}
+.watch{width:100%;background:linear-gradient(135deg,#e50914,#a8040e);color:#fff;border:0;border-radius:9px;padding:15px;font-size:16px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 8px 22px rgba(229,9,20,.32)}
+.watch:hover{background:linear-gradient(135deg,#ff1a26,#c20712);transform:scale(1.02)}
+#noresult{text-align:center;color:#cfd8e6;display:none;padding:40px;font-size:18px}
+/* player modal */
+#player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:50;padding:22px;overflow:auto;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.playerbox{max-width:1080px;margin:26px auto;animation:rise .3s}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.playerbox h2{margin:0 0 4px;font-size:clamp(24px,4vw,38px)}
+.playerbox p{color:#c4cede}
+.frame{aspect-ratio:16/9;background:#000;border:2px solid #e6c34a;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.8)}
 .frame iframe{width:100%;height:100%;border:0}
-.close{float:right;background:#c9a227;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer}
-footer{text-align:center;padding:34px 20px;color:#9fb0c5;border-top:1px solid #23405f;margin-top:30px;font-size:14px;line-height:1.7}
-footer a{color:#c9a227}
+.close{float:right;background:#e50914;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:900;cursor:pointer;font-size:15px}
+.close:hover{background:#f6121d}
+/* footer */
+footer{text-align:center;padding:44px 22px 38px;color:#93a3bb;border-top:1px solid #1d2c4c;margin-top:34px;font-size:14px;line-height:1.75;background:radial-gradient(circle at 50% 0,#101d38,#05070d 70%)}
+footer .flogo{width:min(300px,72vw);height:auto;margin-bottom:8px}
+footer a{color:#e6c34a;text-decoration:none}
+@media(max-width:640px){
+.nav{padding:8px 16px}.brand img{height:42px}.wordmark{font-size:19px}nav{gap:14px}nav a{font-size:13px}
+.hero{min-height:78vh}.hero-inner{padding:130px 18px 60px}.hero p{font-size:16px}
+.controls,.section{padding-left:16px;padding-right:16px}.grid{padding:18px 16px 26px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.info h3{font-size:17px}.watch{padding:13px 8px;font-size:14px}
+.btn-play,.btn-more{padding:14px 22px;font-size:16px}
+}
 </style></head><body>
-<header><div class="nav"><a class="logo" href="index.html">AXIOM <span>STUDIOS</span></a>
-<nav><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="portfolio.html">Portfolio</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
-<div class="hero"><h1>Axiom <em>Movies</em></h1>
-<p>English, Hindi aur Hindi Dubbed full movies — poster yahin, button yahin, aur movie bhi yahin play hogi. Har movie official studio channel se chalti hai, bilkul legal aur free.</p></div>
-<div class="controls">
+<header><div class="nav">
+<a class="brand" href="index.html"><img src="assets/axiom-mark.png" alt="Axiom Studios logo"><span class="wordmark">AXIOM <span>MOVIES</span><small>Ideas Without Limits</small></span></a>
+<nav><a href="index.html">Home</a><a class="on" href="movies.html">Movies</a><a href="portfolio.html">Portfolio</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<section class="hero"><div class="hero-inner">
+<div class="kicker"><img src="assets/axiom-mark.png" alt="Axiom Studios"> Axiom Studios Presents</div>
+<h1>Govinda<br><em>Naam Mera</em></h1>
+<div class="meta"><b>Free Full Movie</b> &nbsp;2022 &nbsp;•&nbsp; Hindi &nbsp;•&nbsp; Source: Shemaroo (official)</div>
+<p>English, Hindi aur Hindi Dubbed full movies — poster yahin, button yahin, aur movie bhi yahin play hogi. Har movie official studio channel se chalti hai, bilkul legal aur free.</p>
+<div class="hero-btns">
+<button class="btn-play" onclick="playMovie('D4C95x6yQbY','Govinda Naam Mera','Shemaroo')">▶&nbsp; Play Now</button>
+<a class="btn-more" href="#browse">ⓘ&nbsp; All Movies</a>
+</div>
+</div></section>
+<div class="controls" id="browse"><div class="searchwrap">
 <input id="search" type="search" placeholder="🔍 Movie ka naam likhein… / Search a movie…" oninput="applyFilter()">
 <div class="filters">
 <button class="active" data-f="All" onclick="setCat(this)">All Movies</button>
 <button data-f="English" onclick="setCat(this)">English</button>
 <button data-f="Hindi" onclick="setCat(this)">Hindi</button>
 <button data-f="Hindi Dubbed" onclick="setCat(this)">Hindi Dubbed</button>
-</div></div>
+</div></div></div>
+<div class="section"><h2>Browse <span>Movies</span></h2><p class="sub">23 full movies — English, Hindi aur Hindi Dubbed. Watch dabayein, movie yahin chalegi.</p></div>
 <main class="grid" id="grid">
 <article class="card" data-cat="English" data-title="love's second chance">
 <img loading="lazy" src="https://i.ytimg.com/vi/jxA9d4WmseE/hqdefault.jpg" alt="Love's Second Chance poster">
@@ -134,6 +201,7 @@ footer a{color:#c9a227}
 <div class="info"><span class="badge">Hindi Dubbed</span><h3>Paani</h3><p>Hindi Dubbed<br>Source: Rajshri (official YouTube)</p>
 <button class="watch" onclick="playMovie('ABtCP7FClXY','Paani','Rajshri')">▶ Watch Full Movie</button></div></article>
 </main>
+
 <p id="noresult">Koi movie nahi mili. Naam dobara check karein.</p>
 <div id="player"><div class="playerbox">
 <button class="close" onclick="closePlayer()">✕ Close</button>
@@ -141,7 +209,8 @@ footer a{color:#c9a227}
 <div class="frame"><iframe id="pframe" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
 <p>Movie official channel ke player se yahin play ho rahi hai. All rights belong to the respective owners.</p>
 </div></div>
-<footer><p><strong>AXIOM STUDIOS</strong> — Ideas Without Limits</p>
+<footer>
+<img class="flogo" src="assets/axiom-logo.png" alt="Axiom Studios — Ideas Without Limits">
 <p>Movies on this page play from official channels (FilmRise Movies, Shemaroo, Rajshri, Goldmines, Mosfilm). Axiom Studios does not host or own these films; all rights belong to their respective owners.</p>
 <p><a href="https://hidayatwork.com">hidayatwork.com</a> · <a href="index.html">Home</a> · <a href="blog/index.html">Blog</a> · <a href="privacy.html">Privacy Policy</a></p>
 <p>© 2026 Axiom Studios, Karachi, Pakistan</p></footer>
