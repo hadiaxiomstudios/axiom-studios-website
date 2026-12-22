@@ -54,3 +54,4 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 
 - [Facebook Page or Your Own Website? The Honest Answer Small Businesses Need Before 2027](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/facebook-page-vs-own-website.html)
 
+- Blog / Axiom Tips: [https://hadiaxiomstudios.github.io/axiom-studios-website/blog/](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/)
