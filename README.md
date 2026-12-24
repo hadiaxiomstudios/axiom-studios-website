@@ -56,3 +56,5 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 
 - Blog / Axiom Tips: [https://hadiaxiomstudios.github.io/axiom-studios-website/blog/](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/)
 - [Battery Subah 100%, Dopahar 20%: Mobile Kha Raha Hai Ya Aap Ki Aadatein? 9 Wajahen Jo Aaj Hi Pakri Ja Sakti 
+ Ja Sakti Hain](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/battery-subah-100-dopahar-20-mobile-battery-khatam.html)
+
