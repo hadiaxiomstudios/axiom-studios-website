@@ -43,6 +43,8 @@ Please contact Axiom Studios through the website only: **[https://hidayatwork.co
 
 ## Blog
 
+- ["Price?" — The One-Word Message That Decides Your Sale: How to Reply Without Losing the Order](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/price-message-reply-without-losing-order.html)
+
 
 - [Ek OTP Code, Aur Poora WhatsApp Kisi Aur Ke Haath Mein: 5 Settings Aaj Hi Badal Dein](https://hadiaxiomstudios.github.io/axiom-studios-website/blog/whatsapp-ki-5-settings-aaj-hi-badal-dein.html)
 - [How AI Commercials Help Small Brands Look Big](blog/how-ai-commercials-help-small-brands.md)
