@@ -35,7 +35,7 @@ nav a:hover,nav a.on{color:#e6c34a}
 .hero-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070d 1%,rgba(5,7,13,.72) 26%,transparent 58%),linear-gradient(180deg,rgba(5,7,13,.55),transparent 26%);pointer-events:none}
 .hero-inner{position:relative;z-index:2;max-width:1400px;width:100%;margin:0 auto;padding:170px 28px 14px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero h1.hero-title{font-family:Georgia,'Playfair Display','Times New Roman',serif;font-size:clamp(52px,9vw,118px);line-height:1;margin:0;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#fff3b0 0%,#f6c945 38%,#d99a16 62%,#ffe98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(0,0,0,.95));max-width:none;text-align:center}
+.hero h1.hero-title{font-family:Inter,Arial,Helvetica,sans-serif;font-size:clamp(46px,8vw,96px);line-height:.95;margin:0;font-weight:900;color:#fff;text-shadow:0 6px 34px rgba(0,0,0,.9);max-width:760px;text-align:center}
 .hero .hero-tagline{font-family:'Segoe Script','Brush Script MT','Apple Chancery',cursive;font-size:clamp(30px,4.6vw,58px);line-height:1.15;margin:6px 0 26px;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.95)}
 .hero .hero-btns{justify-content:center}
 @media(max-width:640px){
@@ -43,7 +43,7 @@ nav a:hover,nav a.on{color:#e6c34a}
 .hero-banner{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
 .hero::after{display:none}
 .hero-inner{padding:22px 18px 12px;background:linear-gradient(180deg,#0a1020,#05070d);text-align:center;align-items:center}
-.hero h1.hero-title{font-size:46px}
+.hero h1.hero-title{font-size:42px}
 .hero .hero-tagline{font-size:32px;margin:4px 0 20px}
 .hero h1{font-size:40px;margin:12px 0 10px}
 .hero .meta{font-size:14px}
@@ -70,6 +70,13 @@ nav a:hover,nav a.on{color:#e6c34a}
 .filters button{background:#141b2e;color:#fff;border:1px solid #3a4a6e;border-radius:24px;padding:11px 24px;cursor:pointer;font-weight:800;font-size:15px;transition:.2s}
 .filters button:hover{border-color:#e6c34a;transform:translateY(-2px)}
 .filters button.active{background:linear-gradient(135deg,#e50914,#b00610);border-color:#e50914;box-shadow:0 8px 24px rgba(229,9,20,.4)}
+.subfilters{margin-top:12px;text-align:left}
+.subrow{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:5px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.subrow .sublabel{flex:0 0 auto;color:#e6c34a;font-weight:900;font-size:13px;min-width:58px}
+.subrow button{flex:0 0 auto;background:#0f1526;color:#dbe4f5;border:1px solid #33415f;border-radius:18px;padding:7px 13px;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap;transition:.15s}
+.subrow button:hover{border-color:#e6c34a;color:#fff}
+.subrow button.active{background:linear-gradient(135deg,#e50914,#b00610);border-color:#e50914;color:#fff}
+.subnote{color:#8fa0bd;font-size:12px;margin:4px 2px 0}
 /* grid */
 .section{max-width:1400px;margin:auto;padding:34px 28px 10px}
 .section h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 4px}
@@ -187,7 +194,7 @@ footer a{color:#e6c34a;text-decoration:none}
 <button data-f="Hindi Explained" onclick="setCat(this)">Hindi Explained</button>
 <button data-f="Pakistani TV Dramas" onclick="setCat(this)">🇵🇰 Pakistani TV Dramas</button>
 <button data-f="Indian TV Dramas" onclick="setCat(this)">🇮🇳 Indian TV Dramas</button>
-</div></div></div>
+</div><div id="subfilters" class="subfilters" style="display:none"></div></div></div>
 <div class="section"><h2 id="browsetitle">Browse <span>Movies &amp; Dramas</span></h2><p class="sub" id="browsesub">170,892 videos — English 2,055, Hindi 8,842, Hindi Dubbed 3,108, Hindi Explained 4,665, Pakistani TV Dramas 21,796 episodes (1,040 dramas), Indian TV Dramas 130,426 episodes (1,288 dramas). Watch dabayein, yahin chalegi.</p></div>
 <main class="grid" id="grid"></main>
 <div style="text-align:center;padding:6px 20px 30px"><button id="loadmore" class="btn-play" onclick="loadMore()">Load More</button><p id="showing" style="color:#aeb9cc"></p></div>
@@ -231,7 +238,7 @@ footer a{color:#e6c34a;text-decoration:none}
 <script>
 let DATA=[];
 const CATALOG_BASE='https://axiomcinema.com/';
-async function loadCatalog(){const files=['catalog-movies.json','catalog-pakistani.json','catalog-indian.json'];try{const parts=await Promise.all(files.map(f=>fetch(CATALOG_BASE+f).then(r=>{if(!r.ok)throw new Error(f);return r.json();})));DATA=[].concat(...parts);filtered=DATA;applyFilter();}catch(e){document.getElementById('showing').textContent='Catalog load nahi hua — internet check karke page refresh karein.';}};
+async function loadCatalog(){const files=['catalog-movies.json','catalog-pakistani.json','catalog-indian.json'];try{const parts=await Promise.all(files.map(f=>fetch(CATALOG_BASE+f).then(r=>{if(!r.ok)throw new Error(f);return r.json();})));DATA=[].concat(...parts);indexMovies();filtered=DATA;buildSubFilters();applyFilter();}catch(e){document.getElementById('showing').textContent='Catalog load nahi hua — internet check karke page refresh karein.';}};
 let cat='All',shown=60,rowLimit=12,filtered=DATA,query='';
 const grid=document.getElementById('grid');
 const CHAN_ORDER={'HUM TV':0,'ARY Digital':1,'Har Pal Geo':2,'Express TV':3,'A Plus Entertainment':4,'TV One Pakistan':5,'SAB TV Pakistan':6,'PTV Home':7,'StarPlus':0,'Zee TV':1,'SET India':2,'Colors TV':3,'Sony SAB':4,'Dangal TV':5,'Star Bharat':6,'&TV':7,'Zee Anmol':8,'Sony PAL':9,'Colors Rishtey':10,'DD National':11};
@@ -269,13 +276,48 @@ function render(){
  document.getElementById('loadmore').textContent='Load More';
  document.getElementById('showing').textContent=filtered.length?('Showing '+Math.min(shown,filtered.length)+' of '+filtered.length+' videos'):'';
 }
+const MOVIE_CATS=['English','Hindi','Hindi Dubbed','Hindi Explained'];
+let selYear='',selGenre='';
+const GENRE_DEFS=[
+['Action',/\b(action|dhamaka|fight|revenge|badla)\b/i],
+['Romance',/\b(romance|romantic|love story|mohabbat|pyaar|pyar|ishq|aashiqui|ashiqui)\b/i],
+['Adventure',/\b(adventure|khazana|treasure|jungle|safar)\b/i],
+['Sci-Fi',/\b(sci[-\s]?fi|science fiction|alien|robot|space|time travel|superhero|super hero)\b/i],
+['Comedy',/\b(comedy|comic|funny|hasya|mazedaar|hansi)\b/i],
+['Horror',/\b(horror|scary|ghost|bhoot|darawni|haunted|chudail|aatma)\b/i],
+['Thriller',/\b(thriller|suspense)\b/i],
+['Drama',/\b(drama|melodrama|emotional|family drama)\b/i],
+['Crime',/\b(crime|gangster|mafia|chor|dacoit|underworld|police)\b/i],
+['Family',/\b(family|parivaar|parivar)\b/i],
+['Animation',/\b(animation|animated|cartoon)\b/i],
+['War',/\b(war|jang|yuddh|soldier|army)\b/i],
+['Mystery',/\b(mystery|raaz|secret)\b/i],
+['Fantasy',/\b(fantasy|magic|jaadu|jadu|fairy)\b/i],
+['Biography',/\b(biography|biopic|true story|sachhi kahani|sacchi kahani)\b/i],
+['Musical',/\b(musical|music|geet|sangeet)\b/i],
+['Western',/\b(western|cowboy)\b/i],
+['Documentary',/\b(documentary|documentaries)\b/i]];
+function indexMovies(){DATA.forEach(d=>{if(!MOVIE_CATS.includes(d[2]))return;const t=d[1]+' '+(d[4]||'');const m=t.match(/\b(19[3-9]\d|20[0-2]\d)\b/);d[7]=(m&&+m[1]<=2026)?m[1]:'';const hay=d[1]+' '+d[3]+' '+(d[4]||'');d[8]=GENRE_DEFS.filter(g=>g[1].test(hay)).map(g=>g[0]);});}
+function buildSubFilters(){const box=document.getElementById('subfilters');if(!box)return;if(isDrama(cat)||!DATA.length){box.style.display='none';box.innerHTML='';return;}
+ const rows=DATA.filter(d=>MOVIE_CATS.includes(d[2])&&(cat==='All'||d[2]===cat));
+ const yc={},gc={};rows.forEach(d=>{if(d[7])yc[d[7]]=(yc[d[7]]||0)+1;(d[8]||[]).forEach(g=>gc[g]=(gc[g]||0)+1);});
+ const years=Object.keys(yc).filter(y=>yc[y]>=3).sort();
+ const genres=GENRE_DEFS.map(g=>g[0]).filter(g=>(gc[g]||0)>=3);
+ if(!years.length&&!genres.length){box.style.display='none';box.innerHTML='';return;}
+ let h='';
+ if(years.length){h+='<div class="subrow"><span class="sublabel">📅 Saal</span><button class="'+(!selYear?'active':'')+'" onclick="setYear(\'\')">All Years</button>'+years.map(y=>'<button class="'+(selYear===y?'active':'')+'" title="'+yc[y]+' videos" onclick="setYear(\''+y+'\')">'+y+' ('+yc[y]+')</button>').join('')+'</div>';}
+ if(genres.length){h+='<div class="subrow"><span class="sublabel">🎭 Genre</span><button class="'+(!selGenre?'active':'')+'" onclick="setGenre(\'\')">All Genres</button>'+genres.map(g=>'<button class="'+(selGenre===g?'active':'')+'" title="'+gc[g]+' videos" onclick="setGenre(\''+g+'\')">'+g+' ('+gc[g]+')</button>').join('')+'</div>';}
+ h+='<p class="subnote">Saal / genre movie ke title se liya gaya hai — jis movie ke title mein saal ya genre likha ho, wohi in buttons mein aayegi.</p>';
+ box.innerHTML=h;box.style.display='block';}
+function setYear(y){selYear=(selYear===y)?'':y;buildSubFilters();applyFilter();}
+function setGenre(g){selGenre=(selGenre===g)?'':g;buildSubFilters();applyFilter();}
 function loadMore(){if(isDrama(cat)&&!query){rowLimit+=12;}else{shown+=60;}render();}
-function setCat(b){cat=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));applyFilter();}
+function setCat(b){cat=b.dataset.f;selYear='';selGenre='';document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));buildSubFilters();applyFilter();}
 let filterTimer=null;function applyFilter(){clearTimeout(filterTimer);filterTimer=setTimeout(doApplyFilter,180);}
 function doApplyFilter(){query=document.getElementById('search').value.toLowerCase().trim();
- const toks=query.split(/\s+/).filter(Boolean);filtered=DATA.filter(d=>{if(cat!=='All'&&d[2]!==cat)return false;if(!toks.length)return true;const hay=(d[1]+' '+d[2]+' '+d[3]+' '+d[4]+' '+(d[5]||'')+' '+(d[6]||'')).toLowerCase();return toks.every(w=>hay.includes(w));});
+ const toks=query.split(/\s+/).filter(Boolean);filtered=DATA.filter(d=>{if(cat!=='All'&&d[2]!==cat)return false;if(selYear&&d[7]!==selYear)return false;if(selGenre&&!(d[8]||[]).includes(selGenre))return false;if(!toks.length)return true;const hay=(d[1]+' '+d[2]+' '+d[3]+' '+d[4]+' '+(d[5]||'')+' '+(d[6]||'')).toLowerCase();return toks.every(w=>hay.includes(w));});
  shown=60;rowLimit=12;render();}
-function clearSearch(){document.getElementById('search').value='';query='';cat='All';document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x.dataset.f==='All'));applyFilter();}
+function clearSearch(){document.getElementById('search').value='';query='';cat='All';selYear='';selGenre='';buildSubFilters();document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x.dataset.f==='All'));applyFilter();}
 let curEps=[],curPos=-1;
 function epLabel(d){return d[6]?' '+d[6]:'';}
 function updateEpNav(){
